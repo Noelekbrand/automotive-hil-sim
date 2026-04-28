@@ -1,0 +1,20 @@
+# MATLAB / Simulink
+*.asv
+*.mex*
+slprj/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+host/reports/*.html
+
+# C / AVR build
+firmware/build/
+*.elf
+*.hex
+*.o
+
+# OS
+.DS_Store
+Thumbs.db
