@@ -1,6 +1,7 @@
 # MATLAB / Simulink
 *.asv
 *.mex*
+*.slxc
 slprj/
 
 # Python
