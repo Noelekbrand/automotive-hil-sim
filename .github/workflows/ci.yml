@@ -1,0 +1,59 @@
+name: HIL Project CI
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main, dev ]
+
+jobs:
+  lint-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install flake8 cantools pytest
+
+      - name: Lint Python files with flake8
+        run: |
+          flake8 host/test_window_lift.py --max-line-length=120 --ignore=E501,W503
+
+      - name: Validate DBC file
+        run: |
+          python -c "
+          import cantools
+          db = cantools.database.load_file('docs/window_lift.dbc')
+          print(f'DBC valid: {len(db.messages)} messages found')
+          for msg in db.messages:
+              print(f'  {msg.name} (ID={msg.frame_id}): {len(msg.signals)} signals')
+          "
+
+      - name: Verify required project files exist
+        run: |
+          python -c "
+          import os
+          required = [
+              'simulink/hil_system_can.slx',
+              'simulink/HILSerialBridge.m',
+              'docs/window_lift.dbc',
+              'host/test_window_lift.py',
+              'host/read_can_signals.m',
+              'firmware',
+          ]
+          missing = [f for f in required if not os.path.exists(f)]
+          if missing:
+              print('MISSING FILES:')
+              for f in missing:
+                  print(f'  {f}')
+              exit(1)
+          print('All required files present')
+          "
