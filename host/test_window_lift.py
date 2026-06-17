@@ -41,9 +41,9 @@ def read_signals(eng):
     signals = eng.read_can_signals(nargout=1)
     return {
         'motor_speed': signals['motor_speed'],
-        'motor_dir':   signals['motor_dir'],
-        'position':    signals['position'],
-        'current':     signals['current']
+        'motor_dir': signals['motor_dir'],
+        'position': signals['position'],
+        'current': signals['current']
     }
 
 
