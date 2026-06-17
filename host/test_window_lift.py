@@ -10,6 +10,7 @@ CMD_IDLE = 0
 CMD_UP = 1
 CMD_DOWN = 2
 
+
 def start_simulation(eng):
     eng.set_param(MODEL_NAME, 'SimulationCommand', 'start', nargout=0)
     timeout = 10
@@ -78,6 +79,7 @@ def wait_until_motor_stops(eng, timeout=10):
         time.sleep(0.2)
     raise Exception(f'Timeout: motor_speed nådde inte 0 inom {timeout} sekunder')
 
+
 def safe_stop(eng, timeout=15):
     """Skickar IDLE kommando och väntar tills motorn faktiskt stannat innan simulation stoppas."""
     set_cmd(eng, CMD_IDLE)
@@ -91,7 +93,6 @@ def safe_stop(eng, timeout=15):
     time.sleep(1)
 
 
-
 # Fixtures
 @pytest.fixture(scope="session")
 def simulink_session():
@@ -103,7 +104,7 @@ def simulink_session():
     yield eng
     try:
         stop_simulation(eng)
-    except:
+    except Exception:
         pass
     eng.quit()
 
