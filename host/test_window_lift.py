@@ -126,7 +126,6 @@ def test_tc_move_down(fresh_simulation):
     eng = fresh_simulation
     set_cmd(eng, CMD_DOWN)
 
-    # Vänta tills motorn är i rörelse och position börjat sjunka
     start = time.time()
     while time.time() - start < 20:
         signals = read_signals(eng)
@@ -135,8 +134,8 @@ def test_tc_move_down(fresh_simulation):
         time.sleep(0.3)
 
     assert signals['motor_speed'] == 200, f"Expected motor_speed=200, got {signals['motor_speed']}"
-    assert signals['motor_dir'] == 0,     f"Expected motor_dir=0, got {signals['motor_dir']}"
-    assert signals['position'] < 50,      f"Expected position<50, got {signals['position']}"
+    assert signals['motor_dir'] == 0, f"Expected motor_dir=0, got {signals['motor_dir']}"
+    assert signals['position'] < 50, f"Expected position<50, got {signals['position']}"
 
 
 def test_tc_move_up(fresh_simulation):
@@ -147,9 +146,9 @@ def test_tc_move_up(fresh_simulation):
     start_pos = read_signals(eng)['position']
     set_cmd(eng, CMD_UP)
     signals = wait_until_position_above(eng, threshold=start_pos + 20)
-    assert signals['motor_speed'] == 200,          f"Expected motor_speed=200, got {signals['motor_speed']}"
-    assert signals['motor_dir'] == 1,              f"Expected motor_dir=1, got {signals['motor_dir']}"
-    assert signals['position'] > start_pos + 20,   f"Expected position>{start_pos + 20}, got {signals['position']}"
+    assert signals['motor_speed'] == 200, f"Expected motor_speed=200, got {signals['motor_speed']}"
+    assert signals['motor_dir'] == 1, f"Expected motor_dir=1, got {signals['motor_dir']}"
+    assert signals['position'] > start_pos + 20, f"Expected position>{start_pos + 20}, got {signals['position']}"
 
 
 def test_tc_obstacle_stop(fresh_simulation):
